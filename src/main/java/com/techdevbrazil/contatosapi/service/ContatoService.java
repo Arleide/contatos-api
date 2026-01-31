@@ -1,5 +1,6 @@
 package com.techdevbrazil.contatosapi.service;
 
+import com.techdevbrazil.contatosapi.exception.ContatoException;
 import com.techdevbrazil.contatosapi.model.Contato;
 import com.techdevbrazil.contatosapi.repository.ContatosRepository;
 import lombok.RequiredArgsConstructor;
@@ -8,8 +9,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 
 @RequiredArgsConstructor
@@ -40,6 +39,11 @@ public class ContatoService {
     }
 
     public Contato salvar(Contato contato) {
+
+        if (contato.getCelular().length() > 1) {
+            throw new ContatoException("Celular é dddsfsfsfsdsf");
+        }
+
         return  repository.save(contato);
     }
 
